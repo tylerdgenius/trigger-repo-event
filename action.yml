@@ -1,0 +1,78 @@
+name: 'Trigger Rollout Workflow'
+description: 'Triggers a workflow in the rollout repository using GitHub API dispatches'
+author: 'Barely a Company Infra Team'
+
+inputs:
+  github-token:
+    description: 'GitHub token with repo permissions for rollout repository'
+    required: true
+  event-type:
+    description: 'Event type for the repository dispatch'
+    required: false
+    default: 'add-rollout'
+  target-repo-owner:
+    description: 'Owner of the repository to trigger the dispatch in'
+    required: true
+  target-repo-name:
+    description: 'Name of the repository to trigger the dispatch in'
+    required: true
+  service-name:
+    description: 'Name of the service to rollout'
+    required: true
+  namespace:
+    description: 'Kubernetes namespace for the service'
+    required: true
+  committer-email:
+    description: 'Email of the person or system triggering the rollout'
+    required: false
+    default: 'github-actions@github.com'
+  committer-name:
+    description: 'Name of the person or system triggering the rollout'
+    required: false
+    default: 'GitHub Actions'
+  requester:
+    description: 'Identifier for the requester of the rollout'
+    required: false
+    default: 'github-actions'
+
+outputs:
+  success:
+    description: 'Whether the dispatch was successful'
+  response-status:
+    description: 'HTTP response status from the API call'
+  dispatch-id:
+    description: 'Unique ID for this dispatch event'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        
+    - name: Install dependencies
+      shell: bash
+      run: |
+        cd ${{ github.action_path }}
+        npm install --production
+        
+    - name: Run rollout trigger
+      shell: bash
+      run: |
+        cd ${{ github.action_path }}
+        node index.js
+      env:
+        INPUT_GITHUB-TOKEN: ${{ inputs.github-token }}
+        INPUT_EVENT-TYPE: ${{ inputs.event-type }}
+        INPUT_TARGET-REPO-OWNER: ${{ inputs.target-repo-owner }}
+        INPUT_TARGET-REPO-NAME: ${{ inputs.target-repo-name }}
+        INPUT_SERVICE-NAME: ${{ inputs.service-name }}
+        INPUT_NAMESPACE: ${{ inputs.namespace }}
+        INPUT_COMMITTER-EMAIL: ${{ inputs.committer-email }}
+        INPUT_COMMITTER-NAME: ${{ inputs.committer-name }}
+        INPUT_REQUESTER: ${{ inputs.requester }}
+
+branding:
+  icon: 'send'
+  color: 'blue'

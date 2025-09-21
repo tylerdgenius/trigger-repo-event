@@ -1,0 +1,31 @@
+name: Example Trigger Rollout Workflow
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  trigger-rollout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Trigger rollout workflow
+        id: trigger-rollout
+        uses: ./
+        with:
+          github-token: ${{ secrets.ROLLOUT_REPO_TOKEN }}
+          target-repo-owner: 'your-org'
+          target-repo-name: 'rollout-repo'
+          service-name: 'example-service'
+          namespace: 'production'
+          committer-name: ${{ github.actor }}
+          committer-email: '${{ github.actor }}@users.noreply.github.com'
+          
+      - name: Show rollout result
+        run: |
+          echo "Rollout trigger successful: ${{ steps.trigger-rollout.outputs.success }}"
+          echo "Response status: ${{ steps.trigger-rollout.outputs.response-status }}"
+          echo "Dispatch ID: ${{ steps.trigger-rollout.outputs.dispatch-id }}"
