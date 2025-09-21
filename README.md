@@ -44,7 +44,7 @@ All dependencies auto-install if missing.
 
 ```yaml
 - name: Trigger Rollout
-  uses: your-org/trigger-repo-event@v1
+  uses: tylerdgenius/trigger-repo-event@v1
   with:
     github-token: ${{ secrets.ROLLOUT_REPO_TOKEN }}
     target-repo-owner: 'your-org'
@@ -57,7 +57,7 @@ All dependencies auto-install if missing.
 
 ```yaml
 - name: Trigger Custom Rollout
-  uses: your-org/trigger-repo-event@v1
+  uses: tylerdgenius/trigger-repo-event@v1
   with:
     github-token: ${{ secrets.ROLLOUT_REPO_TOKEN }}
     event-type: 'custom-deployment'
