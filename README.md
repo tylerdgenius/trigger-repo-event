@@ -1,53 +1,42 @@
 # Trigger Rollout Workflow
+
 A GitHub Action that triggers workflows in rollout repositories using GitHub API repository dispatch events.
 
 ## What it does
-A GitHub Action that triggers workflows in rollout repositories using GitHub API repository dispatch events.
 
 This action provides a seamless way to trigger rollout workflows in target repositories by sending repository dispatch events with structured payloads containing service deployment information.
 
 ## Features
+
 - ✅ **Repository Dispatch**: Triggers workflows using GitHub's repository dispatch API
 - 🔄 **Flexible Configuration**: Configurable event types and target repositories
-- 📦 **Rich Metadata**: Includes workflow context, commit information, and custom metadataThis action provides a seamless way to trigger rollout workflows in target repositories by sending repository dispatch events with structured payloads containing service deployment information.This action provides a seamless way to trigger rollout workflows in target repositories by sending repository dispatch events with structured payloads containing service deployment information.
+- 📦 **Rich Metadata**: Includes workflow context, commit information, and custom metadata
 - 🔒 **Secure**: Uses GitHub tokens with appropriate repository permissions
 - 🎯 **Service-Oriented**: Designed for microservice deployment workflows
 
 ## Inputs
-| Input | Description | Required | Default |
 
-|-------|-------------|----------|---------|
+| Input              | Description                                                        | Required | Default                          |
+|--------------------|--------------------------------------------------------------------|----------|----------------------------------|
+| `github-token`     | GitHub token with repo permissions for rollout repository          | ✅       | -                                |
+| `event-type`       | Event type for the repository dispatch                             | ❌       | `add-rollout`                    |
+| `target-repo-owner`| Owner of the repository to trigger the dispatch in                 | ✅       | -                                |
+| `target-repo-name` | Name of the repository to trigger the dispatch in                  | ✅       | -                                |
+| `service-name`     | Name of the service to rollout                                     | ✅       | -                                |
+| `namespace`        | Kubernetes namespace for the service                               | ✅       | -                                |
+| `committer-email`  | Email of the person or system triggering the rollout               | ❌       | `github-actions@github.com`      |
+| `committer-name`   | Name of the person or system triggering the rollout                | ❌       | `GitHub Actions`                 |
+| `requester`        | Identifier for the requester of the rollout                        | ❌       | `github-actions`                 |
 
-| `github-token` | GitHub token with repo permissions for rollout repository | ✅ | - |- ✅ **Repository Dispatch**: Triggers workflows using GitHub's repository dispatch API- ✅ **Repository Dispatch**: Triggers workflows using GitHub's repository dispatch API
-
-| `event-type` | Event type for the repository dispatch | ❌ | `add-rollout` |
-
-| `target-repo-owner` | Owner of the repository to trigger the dispatch in | ✅ | - |- 🔄 **Flexible Configuration**: Configurable event types and target repositories- 🔄 **Flexible Configuration**: Configurable event types and target repositories
-
-| `target-repo-name` | Name of the repository to trigger the dispatch in | ✅ | - |
-
-| `service-name` | Name of the service to rollout | ✅ | - |- 📦 **Rich Metadata**: Includes workflow context, commit information, and custom metadata- � **Rich Metadata**: Includes workflow context, commit information, and custom metadata
-
-| `namespace` | Kubernetes namespace for the service | ✅ | - |
-
-| `committer-email` | Email of the person or system triggering the rollout | ❌ | `github-actions@github.com` |- 🔒 **Secure**: Uses GitHub tokens with appropriate repository permissions- 🔒 **Secure**: Uses GitHub tokens with appropriate repository permissions
-
-| `committer-name` | Name of the person or system triggering the rollout | ❌ | `GitHub Actions` |
-
-| `requester` | Identifier for the requester of the rollout | ❌ | `github-actions` |- 🎯 **Service-Oriented**: Designed for microservice deployment workflows- 🎯 **Service-Oriented**: Designed for microservice deployment workflows
+All dependencies auto-install if missing.
 
 ## Outputs
-| Output | Description |
 
-|--------|-------------|
-
-| `success` | Whether the dispatch was successful |
-
-| `response-status` | HTTP response status from the API call |
-
-| `dispatch-id` | Unique ID for this dispatch event || Input | Description | Required | Default |All dependencies auto-install if missing:
-
-
+| Output           | Description                                 |
+|------------------|---------------------------------------------|
+| `success`        | Whether the dispatch was successful         |
+| `response-status`| HTTP response status from the API call      |
+| `dispatch-id`    | Unique ID for this dispatch event           |
 
 ## Usage
 
