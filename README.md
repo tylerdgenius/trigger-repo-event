@@ -27,6 +27,7 @@ This action provides a seamless way to trigger rollout workflows in target repos
 | `committer-email`  | Email of the person or system triggering the rollout               | ❌       | `github-actions@github.com`      |
 | `committer-name`   | Name of the person or system triggering the rollout                | ❌       | `GitHub Actions`                 |
 | `requester`        | Identifier for the requester of the rollout                        | ❌       | `github-actions`                 |
+| `commit-sha`       | Commit SHA to include in the rollout metadata                      | ❌       | Current commit SHA               |
 
 All dependencies auto-install if missing.
 
@@ -68,6 +69,7 @@ All dependencies auto-install if missing.
     committer-name: ${{ github.actor }}
     committer-email: '${{ github.actor }}@users.noreply.github.com'
     requester: 'ci-pipeline'
+    commit-sha: ${{ github.sha }}
 ```
 
 ## Repository Dispatch Payload

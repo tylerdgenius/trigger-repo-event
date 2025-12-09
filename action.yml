@@ -35,7 +35,7 @@ inputs:
     required: false
     default: 'github-actions'
   commit-sha:
-    description: 'Commit SHA to rollout (if not provided, latest main will be used)'
+    description: 'Commit SHA to include in the rollout metadata'
     required: false
     default: ''
 
