@@ -34,6 +34,10 @@ inputs:
     description: 'Identifier for the requester of the rollout'
     required: false
     default: 'github-actions'
+  commit-sha:
+    description: 'Commit SHA to rollout (if not provided, latest main will be used)'
+    required: false
+    default: ''
 
 outputs:
   success:
@@ -72,6 +76,7 @@ runs:
         INPUT_COMMITTER-EMAIL: ${{ inputs.committer-email }}
         INPUT_COMMITTER-NAME: ${{ inputs.committer-name }}
         INPUT_REQUESTER: ${{ inputs.requester }}
+        INPUT_COMMIT-SHA: ${{ inputs.commit-sha }}
 
 branding:
   icon: 'send'
