@@ -18,6 +18,7 @@ async function run() {
     const committerEmail =
       core.getInput("committer-email") || "github-actions@github.com";
     const requester = core.getInput("requester") || "github-actions";
+    const sha = core.getInput("commit-sha") || github.context.sha;
 
     if (!targetRepoOwner || !targetRepoName) {
       core.setFailed(
@@ -54,7 +55,7 @@ async function run() {
       metadata: {
         workflow_run_id: github.context.runId,
         repository: github.context.repo.full_name,
-        commit: github.context.sha,
+        commit: sha,
         ref: github.context.ref,
         actor: github.context.actor,
         timestamp: new Date().toISOString(),
