@@ -1,9 +1,7 @@
 import * as core from "@actions/core";
-import * as github from "@actions/github";
 
 async function run() {
   try {
-    // Get inputs
     const token = core.getInput("github-token", { required: true });
     const eventType = core.getInput("event-type") || "add-rollout";
     const targetRepoOwner = core.getInput("target-repo-owner", {
@@ -18,7 +16,7 @@ async function run() {
     const committerEmail =
       core.getInput("committer-email") || "github-actions@github.com";
     const requester = core.getInput("requester") || "github-actions";
-    const sha = core.getInput("commit-sha") || github.context.sha;
+    const sha = core.getInput("commit-sha") || process.env.GITHUB_SHA;
 
     if (!targetRepoOwner || !targetRepoName) {
       core.setFailed(
@@ -53,25 +51,39 @@ async function run() {
       committer_name: committerName,
       committer_email: committerEmail,
       metadata: {
-        workflow_run_id: github.context.runId,
-        repository: github.context.repo.full_name,
+        workflow_run_id: process.env.GITHUB_RUN_ID,
+        repository: process.env.GITHUB_REPOSITORY,
         commit: sha,
-        ref: github.context.ref,
-        actor: github.context.actor,
+        ref: process.env.GITHUB_REF,
+        actor: process.env.GITHUB_ACTOR,
         timestamp: new Date().toISOString(),
         dispatch_id: dispatchId,
-        workflow_run_number: github.context.runNumber,
+        workflow_run_number: process.env.GITHUB_RUN_NUMBER,
       },
     };
 
-    const octokit = github.getOctokit(token);
-
-    const response = await octokit.rest.repos.createDispatchEvent({
-      owner: targetRepoOwner,
-      repo: targetRepoName,
+    const body = JSON.stringify({
       event_type: eventType,
       client_payload: clientPayload,
     });
+
+    const response = await fetch(
+      `https://api.github.com/repos/${targetRepoOwner}/${targetRepoName}/dispatches`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github.v3+json",
+          "Content-Type": "application/json",
+        },
+        body,
+      }
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`GitHub API error: ${response.status} ${errorText}`);
+    }
 
     core.setOutput("success", "true");
     core.setOutput("response-status", response.status.toString());
